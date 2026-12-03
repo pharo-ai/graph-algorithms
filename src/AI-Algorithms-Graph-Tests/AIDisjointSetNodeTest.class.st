@@ -57,7 +57,7 @@ AIDisjointSetNodeTest >> testRankIsBoundedByLogOfSize [
 	size := 1 bitShift: levels. "1024"
 
 	"Join 1024 singletons one by one into the same growing component.
-	Without union by rank the tree can become a chain; with it the root rank stays 1."
+	Each singleton has rank 0, so it goes under the rank 1 root, and the root rank stays 1."
 	nodes := (1 to: size) collect: [ :i | AIDisjointSetNode new ].
 	nodes allButFirst do: [ :node | nodes first union: node ].
 	self assert: nodes first find rank equals: 1.
@@ -115,7 +115,9 @@ AIDisjointSetNodeTest >> testUnionOfEqualRanksIncrementsRank [
 { #category : 'tests' }
 AIDisjointSetNodeTest >> testUnionReturnsReceiver [
 
+	"Union of two separate components"
 	self assert: (a union: b) equals: a.
+	"Union within the same component (early return)"
 	self assert: (a union: b) equals: a
 ]
 
